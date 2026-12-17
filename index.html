@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090c12">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta property="og:title" content="Máme alibi.">
+  <meta property="og:description" content="Tajná pozvánka">
+  <title>Máme alibi. — Tajná pozvánka</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="scene.css">
+  <script defer src="invite.js"></script>
+</head>
+<body>
+  <main>
+    <div class="room" aria-hidden="true"></div>
+    <div class="light" aria-hidden="true"></div>
+    <div class="snow" aria-hidden="true"></div>
+    <h1 aria-label="Máme alibi."><small>Máme</small>Alibi<span>.</span></h1>
+    <button type="button" aria-label="Podrž tečku pro odhalení pozvánky">
+      <svg viewBox="0 0 160 160" aria-hidden="true" fill="none" stroke="currentColor">
+        <circle cx="80" cy="80" r="77" opacity=".16"/>
+        <circle cx="80" cy="80" r="65" pathLength="120" stroke-dasharray=".22 .78" stroke-width="4" opacity=".54"/>
+        <circle cx="80" cy="80" r="51" opacity=".4"/>
+        <circle class="progress" cx="80" cy="80" r="51" pathLength="1" stroke-dasharray="1" stroke-width="2" transform="rotate(-90 80 80)"/>
+      </svg>
+      <span class="dot"></span>
+      <span class="hint">Podrž tečku</span>
+    </button>
+    <h2 tabindex="-1" hidden>Neděle 16:00 <strong>Brusnice</strong></h2>
+    <footer>
+      <svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <path d="M4 8V5a4 4 0 0 1 8 0v3"/>
+        <rect x="1.5" y="8" width="13" height="9" rx="1.5"/>
+        <path d="M8 11v3"/>
+      </svg>
+      <span>Tajná pozvánka</span>
+    </footer>
+  </main>
+</body>
+</html>

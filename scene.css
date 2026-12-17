@@ -1,0 +1,211 @@
+body {
+  margin: 0;
+  background: #080b11;
+  color: #f5f7ff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+main {
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 24rem;
+  display: grid;
+  place-items: center;
+}
+
+.room, .light, .snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Spára prochází středem tlačítka i při ořezu obrazu. */
+.room {
+  z-index: -2;
+  left: 50%;
+  width: max(115vw, 57vh);
+  width: max(115vw, 57dvh);
+  transform: translateX(-55%);
+  background: center / cover url(portrait.webp);
+  filter: saturate(.72);
+}
+@media (min-aspect-ratio: 4/5) {
+  .room {
+    width: max(125vw, 180vh);
+    width: max(125vw, 180dvh);
+    transform: translateX(-59%);
+    background-image: url(scene.webp);
+  }
+}
+
+main::before, .light::after, .light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+main::before {
+  z-index: -1;
+  background: linear-gradient(#04081077, transparent 40%, #03071133 65%, #05091199);
+}
+.light::before {
+  background: radial-gradient(closest-side, #1865ff55, transparent);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+.holding .light::before {
+  opacity: 1;
+  transition: opacity var(--hold) linear;
+}
+.light::after {
+  background: radial-gradient(ellipse at 50% 85%, #1b65ff40, transparent 55%),
+              radial-gradient(ellipse at center, #020715eb, #04102688 35%, transparent 76%);
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out);
+}
+.open .light::after { opacity: 1 }
+
+h1, footer {
+  position: absolute;
+  text-transform: uppercase;
+  text-shadow: 0 2px 16px #000b;
+}
+h1 {
+  top: max(10%, env(safe-area-inset-top));
+  margin: 0;
+  font-size: clamp(2.5rem, 6.5vh, 4.5rem);
+  line-height: .86;
+  letter-spacing: -.055em;
+}
+small {
+  display: block;
+  margin: 0 0 .28em .14em;
+  font-size: .29em;
+  letter-spacing: .24em;
+  font-weight: 400;
+}
+h1 span {
+  display: inline-block;
+  background: #4384ff;
+  width: .133em;
+  height: .133em;
+  color: transparent;
+  line-height: 0;
+  margin-left: .07em;
+  text-shadow: none;
+  vertical-align: bottom;
+  transform: translateY(-.07em);
+}
+button {
+  position: relative;
+  width: clamp(7rem, 20vh, 11rem);
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: radial-gradient(#1764ed66, #07122b66 44%, transparent 70%);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: opacity 200ms var(--ease-out);
+}
+button:focus-visible { outline: 2px solid white; outline-offset: 4px }
+button svg { display: block; width: 100%; pointer-events: none }
+.progress { stroke-dashoffset: 1; transition: stroke-dashoffset 200ms var(--ease-out) }
+.holding .progress { stroke-dashoffset: 0; transition: stroke-dashoffset var(--hold) linear }
+.dot {
+  position: absolute;
+  inset: 42%;
+  border-radius: 50%;
+  background: #f4fbff;
+  box-shadow: 0 0 6px #fff, 0 0 14px #61b4ff, 0 0 34px 9px #005dff, 0 0 74px 14px #004dff88;
+  transition: transform 150ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  button:hover .dot { transform: scale(1.12) }
+}
+.holding button .dot { transform: scale(.96) }
+.hint {
+  position: absolute;
+  top: calc(100% + 1.3rem);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 1rem;
+  letter-spacing: .055em;
+  text-shadow: 0 1px 5px #000, 0 1px 14px #000;
+}
+.open button { opacity: 0; pointer-events: none }
+
+h2 {
+  margin: 0;
+  position: absolute;
+  outline: none;
+  text-align: center;
+  font-size: clamp(1.5rem, 6.7vw, 3rem);
+  font-weight: 400;
+  letter-spacing: .025em;
+  text-shadow: 0 2px 20px #000;
+  animation: reveal 700ms var(--ease-out) 150ms both;
+}
+strong {
+  display: block;
+  margin-top: .13em;
+  font-size: clamp(3rem, 16vw, 7.5rem);
+  line-height: 1.1;
+  letter-spacing: -.055em;
+  animation: reveal 700ms var(--ease-out) 230ms both;
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(8px) }
+}
+footer {
+  bottom: max(7%, calc(env(safe-area-inset-bottom) + 1rem));
+  display: flex;
+  align-items: center;
+  gap: .9em;
+  font-size: .75rem;
+  letter-spacing: .22em;
+  color: #e0e7f7;
+}
+.open footer svg { display: none }
+.snow {
+  mask-image: radial-gradient(ellipse closest-side, #0002 25%, black 85%);
+}
+.open .snow { animation: fade 1s linear }
+.snow i {
+  position: absolute;
+  top: -10px;
+  background: #eef7ff;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  50% { transform: translate(3vw, 52vh) }
+  to { transform: translate(1vw, 105vh) }
+}
+@keyframes fade { from { opacity: 0 } }
+@media (max-height: 480px) {
+  main { min-height: 20rem }
+  h1 { top: 5%; font-size: 1.8rem }
+  .hint { top: 104% }
+  footer { bottom: 4% }
+  strong { font-size: 3.25rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none }
+  h2, strong { animation: fade 200ms linear }
+  button .dot { transform: none !important }
+  .progress { transition: none !important }
+}
