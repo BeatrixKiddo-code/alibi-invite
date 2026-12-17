@@ -1,8 +1,26 @@
+@font-face {
+  font-family: Barlow;
+  src: url(BarlowSemiCondensed-Light.woff2) format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url(BarlowSemiCondensed-Regular.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url(BarlowSemiCondensed-Medium.woff2) format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
 body {
   margin: 0;
   background: #080b11;
   color: #f5f7ff;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Barlow, Arial, sans-serif;
 }
 
 main {
@@ -10,9 +28,10 @@ main {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  height: 100vh;
-  height: 100dvh;
-  min-height: 24rem;
+  min-height: max(100vh, 20rem);
+  min-height: max(100dvh, 20rem);
+  --logo-size: clamp(2.5rem, 6.5svh, 4.5rem);
+  --logo-top: max(8svh, env(safe-area-inset-top) + 10px);
   display: grid;
   place-items: center;
 }
@@ -54,7 +73,7 @@ main::before {
   background: linear-gradient(#04081077, transparent 40%, #03071133 65%, #05091199);
 }
 .light::before {
-  background: radial-gradient(closest-side, #1865ff55, transparent);
+  background: radial-gradient(closest-side, #1865ff35, transparent);
   opacity: 0;
   transition: opacity 200ms var(--ease-out);
 }
@@ -63,8 +82,8 @@ main::before {
   transition: opacity var(--hold) linear;
 }
 .light::after {
-  background: radial-gradient(ellipse at 50% 85%, #1b65ff40, transparent 55%),
-              radial-gradient(ellipse at center, #020715eb, #04102688 35%, transparent 76%);
+  background: radial-gradient(ellipse at 50% 84%, #1b65ff16, transparent 55%),
+              radial-gradient(ellipse at center, #030710df, #060a13a6 38%, transparent 78%);
   opacity: 0;
   transition: opacity 700ms var(--ease-out);
 }
@@ -76,9 +95,10 @@ h1, footer {
   text-shadow: 0 2px 16px #000b;
 }
 h1 {
-  top: max(10%, env(safe-area-inset-top));
+  top: var(--logo-top);
+  font-family: Arial, Helvetica, sans-serif;
   margin: 0;
-  font-size: clamp(2.5rem, 6.5vh, 4.5rem);
+  font-size: var(--logo-size);
   line-height: .86;
   letter-spacing: -.055em;
 }
@@ -145,26 +165,116 @@ button svg { display: block; width: 100%; pointer-events: none }
   letter-spacing: .055em;
   text-shadow: 0 1px 5px #000, 0 1px 14px #000;
 }
-.open button { opacity: 0; pointer-events: none }
+.open button { position: absolute; opacity: 0; pointer-events: none }
+.open footer { visibility: hidden; opacity: 0; transition: opacity 200ms, visibility 0s 200ms }
 
-h2 {
-  margin: 0;
-  position: absolute;
-  outline: none;
+section {
+  box-sizing: border-box;
+  width: 100%;
+  padding: calc(var(--logo-top) + var(--logo-size) * 1.3 + 4svh)
+    max(1rem, env(safe-area-inset-left), env(safe-area-inset-right))
+    max(11svh, env(safe-area-inset-bottom) + 3rem);
   text-align: center;
-  font-size: clamp(1.5rem, 6.7vw, 3rem);
-  font-weight: 400;
-  letter-spacing: .025em;
-  text-shadow: 0 2px 20px #000;
-  animation: reveal 700ms var(--ease-out) 150ms both;
+  text-shadow: 0 2px 12px #02040b, 0 1px 3px #02040b;
+  line-height: 1.25;
 }
-strong {
+section > :is(h2, p, time) {
   display: block;
-  margin-top: .13em;
-  font-size: clamp(3rem, 16vw, 7.5rem);
-  line-height: 1.1;
-  letter-spacing: -.055em;
-  animation: reveal 700ms var(--ease-out) 230ms both;
+  margin: 0 auto;
+  animation: reveal 800ms var(--ease-out) var(--delay, 200ms) both;
+}
+h2, .date {
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  text-indent: .2em;
+}
+h2 {
+  outline: none;
+  font-size: clamp(.8rem, 1.6svh, 1rem);
+  font-weight: 500;
+  color: #b4ceed;
+}
+.date {
+  --delay: 350ms;
+  padding-top: 3svh;
+  font-size: clamp(1.1rem, 2.6svh, 1.65rem);
+}
+time {
+  --delay: 450ms;
+  font-size: clamp(4rem, min(29vw, 15svh), 10rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -.035em;
+  font-variant-numeric: lining-nums;
+}
+.gps {
+  --delay: 700ms;
+  padding-top: 2svh;
+  letter-spacing: .12em;
+  font-size: clamp(.95rem, 2svh, 1.25rem);
+  color: #c4d5eb;
+}
+.place {
+  --delay: 3200ms;
+  padding-top: 4.5svh;
+  font-size: clamp(1.25rem, min(6.6vw, 3.4svh), 2rem);
+  font-weight: 500;
+}
+.route {
+  --delay: 4150ms;
+  padding-top: .45em;
+  font-size: clamp(1.05rem, 2.35svh, 1.45rem);
+  color: #e2e8ef;
+}
+.note {
+  --delay: 5150ms;
+  padding-top: 4svh;
+  max-width: 35ch;
+  text-wrap: balance;
+  font-size: clamp(.93rem, 1.95svh, 1.15rem);
+  line-height: 1.45;
+  color: #cdd4dd;
+}
+.duck {
+  position: absolute;
+  right: max(18%, env(safe-area-inset-right));
+  bottom: max(6svh, env(safe-area-inset-bottom) + 6px);
+  width: clamp(29px, 4.8svh, 51px);
+  aspect-ratio: 1;
+  overflow: visible;
+  pointer-events: none;
+  --landing: 1060ms 6800ms both;
+}
+/* Na širokém záběru je podlaha vidět pouze pod prahem dveří. */
+@media (min-aspect-ratio: 4/5) {
+  .duck { right: 37%; bottom: 2.4svh }
+}
+.rubber, .floor-contact {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  overflow: visible;
+  transform-origin: 50% 93%;
+}
+.rubber {
+  filter: saturate(.81) brightness(.88);
+  animation: land var(--landing);
+}
+.reflection { filter: blur(9px) }
+.floor-contact { animation: contact var(--landing) }
+@keyframes contact {
+  0%, 57% { opacity: 0; transform: scale(1.3) }
+  66%, 87%, 100% { opacity: 1; transform: none }
+  76% { opacity: .46; transform: scale(1.1) }
+  93% { opacity: .84; transform: scale(1.025) }
+}
+@keyframes land {
+  0% { transform: translateY(-110vh) rotate(-9deg); animation-timing-function: cubic-bezier(.33,0,.67,.33) }
+  65% { transform: scale(1.035,.9) }
+  68%, 87% { transform: scale(1,.96); animation-timing-function: cubic-bezier(.33,.67,.67,1) }
+  77% { transform: translateY(-25%) rotate(3deg); animation-timing-function: cubic-bezier(.33,0,.67,.33) }
+  93% { transform: translateY(-5%) rotate(-1deg) }
+  100% { transform: scale(1,.96) }
 }
 @keyframes reveal {
   from { opacity: 0; transform: translateY(8px) }
@@ -178,7 +288,6 @@ footer {
   letter-spacing: .22em;
   color: #e0e7f7;
 }
-.open footer svg { display: none }
 .snow {
   mask-image: radial-gradient(ellipse closest-side, #0002 25%, black 85%);
 }
@@ -197,15 +306,19 @@ footer {
 }
 @keyframes fade { from { opacity: 0 } }
 @media (max-height: 480px) {
-  main { min-height: 20rem }
-  h1 { top: 5%; font-size: 1.8rem }
+  main { --logo-top: max(3svh, env(safe-area-inset-top)); --logo-size: 1.8rem }
   .hint { top: 104% }
   footer { bottom: 4% }
-  strong { font-size: 3.25rem }
+  .date, .gps, .place, .note { padding-top: 1svh }
+  .note { max-width: 65ch }
+  .route { padding-top: 0 }
+  time { font-size: 3.6rem }
+  .duck { right: 25%; bottom: max(2%, env(safe-area-inset-bottom)) }
 }
 @media (prefers-reduced-motion: reduce) {
   .snow { display: none }
-  h2, strong { animation: fade 200ms linear }
+  section > :is(h2, p, time), .duck { animation: fade 200ms linear }
+  .rubber, .floor-contact { animation: none }
   button .dot { transform: none !important }
   .progress { transition: none !important }
 }

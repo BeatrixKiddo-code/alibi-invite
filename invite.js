@@ -1,6 +1,6 @@
 const scene = document.querySelector('main');
 const button = document.querySelector('button');
-const invitation = document.querySelector('h2');
+const invitation = document.querySelector('section');
 const snow = document.querySelector('.snow');
 const holdTime = 1200;
 scene.style.setProperty('--hold', holdTime + 'ms');
@@ -20,8 +20,8 @@ function reveal() {
   scene.classList.add('open');
   button.disabled = true;
   invitation.hidden = false;
-  invitation.focus({ preventScroll: true });
-  document.querySelector('footer span').textContent = 'Výprava potvrzena';
+  invitation.querySelector('h2').focus({ preventScroll: true });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const count = Math.min(140, Math.ceil(innerWidth * innerHeight / 6500));
   for (let i = 0; i < count; i++) {
