@@ -6,26 +6,27 @@
   <meta name="theme-color" content="#090c12">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta property="og:title" content="Máme alibi.">
-  <meta property="og:description" content="Tajná pozvánka">
+  <meta property="og:description" content="Odhalení již brzy">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mamealibi.cz/">
-  <meta property="og:image" content="https://mamealibi.cz/pozvanka.jpg">
+  <meta property="og:image" content="https://mamealibi.cz/alibi.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Máme alibi. Kanystr nechte doma">
-  <title>Máme alibi. — Tajná pozvánka</title>
+  <meta property="og:image:alt" content="Máme alibi. Odhalení již brzy.">
+  <title>Máme alibi. — Odhalení již brzy</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="scene.css">
-  <script defer src="invite.js"></script>
+  <link rel="stylesheet" href="threshold.css">
+  <script defer src="threshold.js"></script>
 </head>
 <body>
   <main>
-    <div class="room" aria-hidden="true"></div>
+    <div class="gallery" aria-hidden="true"></div>
+    <div class="door left" aria-hidden="true"><div class="room"></div></div>
+    <div class="door right" aria-hidden="true"><div class="room"></div></div>
     <div class="light" aria-hidden="true"></div>
-    <div class="snow" aria-hidden="true"></div>
     <h1 aria-label="Máme alibi."><small>Máme</small>Alibi<span>.</span></h1>
-    <button type="button" aria-label="Podrž tečku pro odhalení pozvánky">
+    <button type="button" aria-label="Podrž tečku a nahlédni dovnitř">
       <svg viewBox="0 0 160 160" aria-hidden="true" fill="none" stroke="currentColor">
         <circle cx="80" cy="80" r="73" opacity=".14"/>
         <circle cx="80" cy="80" r="54" opacity=".38"/>
@@ -34,61 +35,8 @@
       <span class="dot"></span>
       <span class="hint">Podrž tečku</span>
     </button>
-    <section hidden aria-labelledby="status">
-      <h2 id="status" tabindex="-1">Souřadnice odhaleny</h2>
-      <p class="date">Neděle · 20. 12.</p>
-      <time datetime="16:00">16:00</time>
-      <p class="gps">50.09307° N · 14.39221° E</p>
-      <p class="place">Dobře, tak zastávka Brusnice.</p>
-      <p class="route">Přes Pražský hrad na Staromák.</p>
-      <p class="note">Vaše přítomnost je žádoucí, nepřítomnost bude předmětem vyšetřování.</p>
-      <div class="duck" aria-hidden="true">
-        <svg class="floor-contact" viewBox="0 0 360 360">
-        <defs>
-          <clipPath id="silhouette">
-            <path d="M66 110C88 4 235 25 225 124Q224 147 202 179Q234 180 251 187C280 169 301 135 321 182C345 240 325 327 284 328Q160 344 62 329C16 308 6 223 90 186Q82 157 45 155L47 142C14 118 34 94 52 107Z"/>
-          </clipPath>
-            <linearGradient id="room-light" gradientUnits="userSpaceOnUse" x1="30" y1="110" x2="300" y2="340">
-              <stop stop-color="#aacfff" stop-opacity=".22"/>
-              <stop offset=".48" stop-color="#344562" stop-opacity=".08"/>
-              <stop offset="1" stop-color="#070d1d" stop-opacity=".56"/>
-            </linearGradient>
-            <g id="rubber" clip-path="url(#silhouette)">
-              <image href="duck.webp" x="-1360" y="-3540" width="3072" height="5504"/>
-              <rect width="360" height="360" fill="url(#room-light)"/>
-            </g>
-            <linearGradient id="falloff" x2="0" y2="1">
-              <stop stop-color="white" stop-opacity=".26"/>
-              <stop offset="1" stop-color="white" stop-opacity="0"/>
-            </linearGradient>
-            <mask id="floor-fade" maskUnits="userSpaceOnUse" x="0" y="332" width="360" height="203">
-              <rect y="332" width="360" height="203" fill="url(#falloff)"/>
-            </mask>
-            <radialGradient id="contact">
-              <stop stop-opacity=".92"/>
-              <stop offset=".55" stop-opacity=".68"/>
-              <stop offset="1" stop-opacity="0"/>
-            </radialGradient>
-        </defs>
-            <g mask="url(#floor-fade)">
-              <use href="#rubber" transform="translate(0 572) scale(1 -.71)" class="reflection"/>
-            </g>
-            <ellipse cx="198" cy="334" rx="190" ry="31" fill="url(#contact)"/>
-            <ellipse cx="178" cy="331" rx="130" ry="12" fill="url(#contact)"/>
-        </svg>
-        <svg class="rubber" viewBox="0 0 360 360">
-          <use href="#rubber"/>
-        </svg>
-      </div>
-    </section>
-    <footer>
-      <svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-        <path d="M4 8V5a4 4 0 0 1 8 0v3"/>
-        <rect x="1.5" y="8" width="13" height="9" rx="1.5"/>
-        <path d="M8 11v3"/>
-      </svg>
-      <span>Tajná pozvánka</span>
-    </footer>
+    <footer>Odhalení již brzy</footer>
+    <p role="status"></p>
   </main>
 </body>
 </html>
